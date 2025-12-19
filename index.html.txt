@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Seni Çok Seviyorum</title>
+
+<style>
+/* Genel */
+body {
+  margin: 0;
+  background: radial-gradient(circle, #ff2f92, #1a0010);
+  color: white;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Sayfalar */
+.page {
+  display: none;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding-top: 80px;
+}
+.page.active {
+  display: block;
+}
+
+/* Yazılar – parlak kırmızı + pembe neon */
+h1 {
+  font-size: 42px;
+  color: #ff004c;
+  text-shadow:
+    0 0 10px #ff004c,
+    0 0 20px #ff66b2,
+    0 0 40px #ff1a75;
+}
+
+p {
+  font-size: 26px;
+  color: #ff9ad5;
+  text-shadow:
+    0 0 8px #ff69b4,
+    0 0 16px #ff1493;
+}
+
+/* Nabız animasyonu */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+h1, p {
+  animation: pulse 2s infinite;
+}
+
+/* Foto – pembe neon */
+img {
+  width: 280px;
+  border-radius: 20px;
+  margin-top: 20px;
+  animation: photoGlow 3s infinite alternate;
+}
+@keyframes photoGlow {
+  from {
+    box-shadow: 0 0 15px #ff2f92;
+  }
+  to {
+    box-shadow: 0 0 40px #ff004c;
+    transform: scale(1.05);
+  }
+}
+
+/* Emojiler */
+.emoji {
+  position: absolute;
+  pointer-events: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Müzik -->
+<audio id="music" autoplay loop>
+  <source src="sarki.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Sayfa 1 -->
+<div class="page active">
+  <h1>❤️ Seni Çok Seviyorum ❤️</h1>
+  <p>Sen benim her şeyimsin…</p>
+  <img src="foto.jpg" alt="Aşk">
+</div>
+
+<!-- Sayfa 2 -->
+<div class="page">
+  <h1>💋 Azer Bülbül Misali 💋</h1>
+  <p>İlle de sen… sensiz olmuyor</p>
+</div>
+
+<!-- Sayfa 3 -->
+<div class="page">
+  <h1>🌹 Kalbim Seninle 🌹</h1>
+  <p>Ömrüm sana feda, canımsın</p>
+</div>
+
+<script>
+/* Sayfa geçişi */
+let pages = document.querySelectorAll('.page');
+let index = 0;
+
+setInterval(() => {
+  pages[index].classList.remove('active');
+  index = (index + 1) % pages.length;
+  pages[index].classList.add('active');
+}, 4000);
+
+/* Hareketli emojiler */
+const emojis = ["❤️","💋","🌹","💔","😍","😘"];
+
+setInterval(() => {
+  let e = document.createElement("div");
+  e.className = "emoji";
+  e.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left = Math.random() * 100 + "vw";
+  e.style.fontSize = (20 + Math.random()*30) + "px";
+
+  e.animate([
+    { transform: "translate(0, 100vh)" },
+    { transform: "translate(60px, -10vh)" }
+  ], {
+    duration: 5000 + Math.random()*2000,
+    easing: "ease-out"
+  });
+
+  document.body.appendChild(e);
+  setTimeout(() => e.remove(), 7000);
+}, 250);
+</script>
+
+</body>
+</html>
